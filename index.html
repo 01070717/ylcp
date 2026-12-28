@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YLCP & LTCP Dashboard</title>
+  <title>POH Community Pharmacy Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col justify-between pb-16">
@@ -16,7 +16,7 @@
 
   <!-- 頂部列 -->
   <header class="bg-blue-600 text-white p-4 shadow-md flex justify-between items-center gap-2">
-    <h1 class="text-lg sm:text-xl font-bold truncate">YLCP & LTCP Dashboard</h1>
+    <h1 class="text-lg sm:text-xl font-bold truncate">POH Community Pharmacy Dashboard</h1>
     <div class="flex items-center space-x-2 flex-shrink-0">
       <button onclick="refreshSheetsData()" class="text-xs bg-blue-500 hover:bg-blue-400 px-2.5 py-1.5 rounded-lg font-semibold">
         🔄 重整
@@ -65,20 +65,20 @@
       </div>
     </div>
 
-    <!-- YLCP 值班表 -->
+    <!-- 值班表 -->
     <div class="bg-white p-4 rounded-xl shadow">
       <div class="flex items-center space-x-2 text-sm font-bold text-blue-600 mb-2 border-b pb-2">
         <span>👥</span>
-        <span>YLCP 職員值班表</span>
+        <span>職員值班表</span>
       </div>
       <div id="rosterList" class="text-sm text-slate-400 italic">載入資料中...</div>
     </div>
 
-    <!-- LTCP 值班表 -->
+    <!-- Karry 值班表 -->
     <div class="bg-white p-4 rounded-xl shadow">
       <div class="flex items-center space-x-2 text-sm font-bold text-orange-600 mb-2 border-b pb-2">
         <span>👥</span>
-        <span>LTCP 職員值班表</span>
+        <span>Karry 值班表</span>
       </div>
       <div id="ltcpRosterList" class="text-sm text-slate-400 italic">載入資料中...</div>
     </div>
