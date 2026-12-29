@@ -8,25 +8,29 @@
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col justify-between pb-16">
 
+  <!-- 天氣警告列 -->
   <div id="warningBar" class="hidden bg-red-600 text-white px-4 py-2 text-sm font-bold flex items-center space-x-2 shadow-md">
     <span class="animate-pulse">⚠️</span>
     <span id="warningText"></span>
   </div>
 
+  <!-- 頂部列 -->
   <header class="bg-blue-600 text-white p-4 shadow-md flex justify-between items-center gap-2">
     <h1 class="text-lg sm:text-xl font-bold truncate">YLCP & LTCP Dashboard</h1>
     <div class="flex items-center space-x-2 flex-shrink-0">
-      <button onclick="refreshSheetsData()" class="text-xs bg-blue-500 hover:bg-blue-400 px-2.5 py-1.5 rounded-lg font-semibold">
+      <button onclick="refreshSheetsData()" class="text-xs bg-blue-500 hover:bg-blue-400 px-2.5 py-1.5 rounded-lg font-semibold transition-colors">
         🔄 重整
       </button>
-      <button onclick="toggleCalendarView()" id="viewToggleBtn" class="text-xs bg-blue-700 hover:bg-blue-800 px-3 py-1.5 rounded-lg font-semibold">
+      <button onclick="toggleCalendarView()" id="viewToggleBtn" class="text-xs bg-blue-700 hover:bg-blue-800 px-3 py-1.5 rounded-lg font-semibold transition-colors">
         📅 查看活動月曆
       </button>
     </div>
   </header>
 
+  <!-- 主面板 -->
   <main id="mainDashboardView" class="flex-1 p-4 max-w-lg mx-auto w-full select-none touch-pan-y space-y-4">
 
+    <!-- 日期導覽 -->
     <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow">
       <button onclick="changeDate(-1)" class="px-3 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50 rounded-lg border border-blue-200">← 上一天</button>
       <div class="relative cursor-pointer hover:bg-slate-50 px-3 py-1 rounded-lg">
@@ -39,6 +43,7 @@
       <button onclick="changeDate(1)" class="px-3 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50 rounded-lg border border-blue-200">下一天 →</button>
     </div>
 
+    <!-- 天文台天氣 -->
     <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 p-4 rounded-xl shadow">
       <div class="flex justify-between items-center mb-2 border-b border-blue-100 pb-2">
         <span class="text-xs font-bold text-blue-600">香港天文台即時天氣</span>
@@ -60,6 +65,7 @@
       </div>
     </div>
 
+    <!-- YLCP 值班表 -->
     <div class="bg-white p-4 rounded-xl shadow">
       <div class="flex items-center space-x-2 text-sm font-bold text-blue-600 mb-2 border-b pb-2">
         <span>👥</span>
@@ -68,6 +74,7 @@
       <div id="rosterList" class="text-sm text-slate-400 italic">載入資料中...</div>
     </div>
 
+    <!-- LTCP 值班表 -->
     <div class="bg-white p-4 rounded-xl shadow">
       <div class="flex items-center space-x-2 text-sm font-bold text-orange-600 mb-2 border-b pb-2">
         <span>👥</span>
@@ -76,6 +83,7 @@
       <div id="ltcpRosterList" class="text-sm text-slate-400 italic">載入資料中...</div>
     </div>
 
+    <!-- 前職員值班表 -->
     <div class="bg-white p-4 rounded-xl shadow">
       <div class="flex items-center space-x-2 text-sm font-bold text-purple-600 mb-2 border-b pb-2">
         <span>🗂️</span>
@@ -84,6 +92,7 @@
       <div id="exRosterList" class="text-sm text-slate-400 italic">載入資料中...</div>
     </div>
 
+    <!-- 當日預定活動 -->
     <div class="bg-white p-4 rounded-xl shadow">
       <div class="flex items-center space-x-2 text-sm font-bold text-red-500 mb-2 border-b pb-2">
         <span>📌</span>
@@ -92,6 +101,7 @@
       <div id="eventsList" class="space-y-3 text-sm text-slate-400 italic">載入資料中...</div>
     </div>
 
+    <!-- 活動空檔查詢 -->
     <div class="bg-white p-4 rounded-xl shadow">
       <div class="flex items-center space-x-2 text-sm font-bold text-amber-600 mb-3 border-b pb-2">
         <span>🔍</span>
@@ -104,6 +114,7 @@
       <div id="slotSearchResult" class="space-y-3 text-xs text-slate-400 italic text-center py-2">請選擇日期查詢</div>
     </div>
 
+    <!-- POS 存貨查詢 -->
     <div class="bg-white p-4 rounded-xl shadow">
       <div class="flex items-center space-x-2 text-sm font-bold text-emerald-600 mb-3 border-b pb-2">
         <span>📦</span>
@@ -114,6 +125,7 @@
     </div>
   </main>
 
+  <!-- 月曆總覽頁 -->
   <main id="calendarOverviewView" class="hidden flex-1 p-4 max-w-4xl mx-auto w-full space-y-4">
     <div class="bg-white p-4 rounded-xl shadow flex flex-wrap justify-between items-center gap-2">
       <div>
@@ -162,6 +174,14 @@
     let isCalendarViewActive = false;
     let calendarDisplayMode = "list";
     let renderSeq = 0;
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function formatDateLocal(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -248,8 +268,8 @@
         const style = getShiftCardStyle(shiftVal, type);
         cards.push(`
           <div class="${style.card} p-2 rounded border text-center">
-            <div class="text-xs ${style.name} truncate">${getStaffInitial(headers[i] || `S${i}`)}</div>
-            <div class="text-sm font-bold ${style.shift} truncate">${style.displayText}</div>
+            <div class="text-xs ${style.name} truncate">${escapeHtml(getStaffInitial(headers[i] || `S${i}`))}</div>
+            <div class="text-sm font-bold ${style.shift} truncate">${escapeHtml(style.displayText)}</div>
           </div>
         `);
       }
@@ -263,8 +283,8 @@
         const style = getShiftCardStyle(shift, "ylcp");
         const initial = getStaffInitial(staff);
         return compact
-          ? `<span class="inline-block px-1 py-0.5 text-[9px] rounded border ${style.card} ${style.shift} font-semibold mr-0.5 mb-0.5">${initial}:${style.displayText}</span>`
-          : `<div class="${style.card} p-1.5 rounded border text-center"><div class="font-bold text-slate-700">${initial}</div><div class="${style.shift} font-semibold">${style.displayText}</div></div>`;
+          ? `<span class="inline-block px-1 py-0.5 text-[9px] rounded border ${style.card} ${style.shift} font-semibold mr-0.5 mb-0.5">${escapeHtml(initial)}:${escapeHtml(style.displayText)}</span>`
+          : `<div class="${style.card} p-1.5 rounded border text-center"><div class="font-bold text-slate-700">${escapeHtml(initial)}</div><div class="${style.shift} font-semibold">${escapeHtml(style.displayText)}</div></div>`;
       }).join("");
     }
 
@@ -405,21 +425,19 @@
       }
 
       if (type === "ltcp" || type === "ex") {
-        const label = type === "ltcp" ? "LTCP roster" : "EXroster";
-        const sheetsInfo = Array.isArray(data?.availableSheets)
-          ? `分頁清單：[${data.availableSheets.join(", ")}]`
-          : "未收到 availableSheets（請確認 GAS 已建立新版本部署且網址正確）";
-        const sampleDates = body.slice(0, 3).map(r => `${String(r[0] ?? "")} → ${formatDateString(r[0])}`).join(" / ");
+        const label = type === "ltcp" ? "LTCProster" : "EXroster";
+        const sheets = Array.isArray(data?.availableSheets) ? data.availableSheets.map(escapeHtml).join(", ") : "";
+        const status = body.length ? `查無 ${label} 排班（${body.length} 列）` : `無 ${label} 資料`;
         el.innerHTML = `
-          <div class="text-xs text-slate-500 space-y-1 not-italic">
-            <div>查詢日期：<b>${dateStr}</b>｜${body.length ? `查無該日 ${label} 排班（共 ${body.length} 列）` : `尚未讀到 ${label} 資料列`}</div>
-            <div class="text-[11px] text-slate-400">${sheetsInfo}</div>
-            ${sampleDates ? `<div class="text-[11px] text-slate-400">A 欄日期樣本：${sampleDates}</div>` : ""}
+          <div class="text-xs text-slate-400 not-italic space-y-0.5">
+            <div>${escapeHtml(dateStr)} · ${status}</div>
+            ${sheets ? `<div class="text-[11px]">Sheets: ${sheets}</div>` : '<div class="text-[11px] text-rose-400">未收到 availableSheets（請檢查 GAS 部署版本）</div>'}
           </div>
         `;
-      } else {
-        el.innerHTML = '<div class="text-slate-400 italic">本日無排班記錄</div>';
+        return;
       }
+
+      el.innerHTML = '<div class="text-slate-400 italic">本日無排班記錄</div>';
     }
 
     async function renderExcelData(dateStr) {
@@ -439,11 +457,11 @@
         ? events.map(r => `
             <div class="p-3 bg-red-50/60 border border-red-100 rounded-lg space-y-1">
               <div class="flex justify-between items-center text-xs font-semibold text-red-700">
-                <span>⏰ ${formatTimeString(r[1])} - ${formatTimeString(r[2])}</span>
-                <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded-full">👤 PIC: ${r[5] || "無"}</span>
+                <span>⏰ ${escapeHtml(formatTimeString(r[1]))} - ${escapeHtml(formatTimeString(r[2]))}</span>
+                <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded-full">👤 PIC: ${escapeHtml(r[5] || "無")}</span>
               </div>
               <div class="text-sm font-bold text-slate-800">
-                📌 ${r[3] || "未命名活動"}<span class="text-xs font-normal text-slate-500">${r[4] ? ` (${r[4]})` : ""}</span>
+                📌 ${escapeHtml(r[3] || "未命名活動")}<span class="text-xs font-normal text-slate-500">${r[4] ? ` (${escapeHtml(r[4])})` : ""}</span>
               </div>
             </div>
           `).join("")
@@ -520,7 +538,7 @@
           const matchedRoster = rosterRows.find(r => formatDateString(r[0]) === dateStr);
           const dayEvents = overviewRows.filter(r => formatDateString(r[0]) === dateStr);
           const eventsHtml = dayEvents.length
-            ? dayEvents.map(ev => `<span class="inline-block bg-red-100 text-red-700 px-1.5 py-0.5 rounded text-[11px] font-semibold mr-1 mb-1">📌 ${formatTimeString(ev[1])}-${formatTimeString(ev[2])} ${ev[3] || ""}</span>`).join("")
+            ? dayEvents.map(ev => `<span class="inline-block bg-red-100 text-red-700 px-1.5 py-0.5 rounded text-[11px] font-semibold mr-1 mb-1">📌 ${escapeHtml(formatTimeString(ev[1]))}-${escapeHtml(formatTimeString(ev[2]))} ${escapeHtml(ev[3] || "")}</span>`).join("")
             : '<span class="text-slate-400 italic text-[11px]">無預定活動</span>';
 
           daysHtml += `
@@ -564,7 +582,7 @@
 
       const matchedEvents = (data.overview || []).slice(1).filter(r => formatDateString(r[0]) === searchDate);
       const eventsHtml = matchedEvents.length
-        ? matchedEvents.map(r => `<li class="text-slate-700">🕒 <b>${formatTimeString(r[1])}-${formatTimeString(r[2])}</b>: ${r[3] || "未命名活動"}</li>`).join("")
+        ? matchedEvents.map(r => `<li class="text-slate-700">🕒 <b>${escapeHtml(formatTimeString(r[1]))}-${escapeHtml(formatTimeString(r[2]))}</b>: ${escapeHtml(r[3] || "未命名活動")}</li>`).join("")
         : '<li class="text-slate-400 italic">該日無預定活動</li>';
 
       const headers = data.roster?.[0] || [];
@@ -573,7 +591,7 @@
       resultEl.innerHTML = `
         <div class="bg-amber-50/50 p-2.5 rounded-lg border border-amber-100 space-y-2 text-left">
           <div>
-            <div class="font-bold text-slate-700 mb-1">📅 ${searchDate} 預定活動：</div>
+            <div class="font-bold text-slate-700 mb-1">📅 ${escapeHtml(searchDate)} 預定活動：</div>
             <ul class="list-disc list-inside space-y-1 pl-1">${eventsHtml}</ul>
           </div>
           <div class="border-t border-amber-200/60 pt-2">
@@ -608,12 +626,12 @@
         return `
           <div class="py-2 flex justify-between items-center text-xs text-left">
             <div class="pr-2">
-              <div class="font-bold text-slate-800">${r[2] || "無中文名稱"}</div>
-              <div class="text-slate-400 text-[11px]">${r[1] || ""}</div>
+              <div class="font-bold text-slate-800">${escapeHtml(r[2] || "無中文名稱")}</div>
+              <div class="text-slate-400 text-[11px]">${escapeHtml(r[1] || "")}</div>
             </div>
             <div class="text-right flex-shrink-0">
-              <div class="text-slate-700 font-semibold">售價: ${r[4] !== undefined ? `$${r[4]}` : "N/A"}</div>
-              <div class="text-[11px]">存貨: <span class="${stockClass}">${stock}</span></div>
+              <div class="text-slate-700 font-semibold">售價: ${r[4] !== undefined ? `$${escapeHtml(r[4])}` : "N/A"}</div>
+              <div class="text-[11px]">存貨: <span class="${stockClass}">${escapeHtml(stock)}</span></div>
             </div>
           </div>
         `;
