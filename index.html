@@ -405,7 +405,7 @@
       }
 
       if (type === "ltcp" || type === "ex") {
-        const label = type === "ltcp" ? "LTCP roster" : "Exroster";
+        const label = type === "ltcp" ? "LTCP roster" : "EXroster";
         const sheetsInfo = Array.isArray(data?.availableSheets)
           ? `分頁清單：[${data.availableSheets.join(", ")}]`
           : "未收到 availableSheets（請確認 GAS 已建立新版本部署且網址正確）";
